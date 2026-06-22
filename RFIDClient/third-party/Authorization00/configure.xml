@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" standalone="yes"?>
+<NewDataSet>
+    <configure>
+        <acc>EBOMPUB26B</acc>
+        <pwd>DTXNV56SE</pwd>
+        <host>172.19.40.12</host>
+        <port>1521</port>
+        <sid>PCIA</sid>
+    </configure>
+</NewDataSet>

@@ -68,6 +68,10 @@
     <Reference Include="Newtonsoft.Json">
       <HintPath>Components\Newtonsoft.Json.bin\Net40\Newtonsoft.Json.dll</HintPath>
     </Reference>
+    <Reference Include="RfidAPI, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>dll\RfidAPI.dll</HintPath>
+    </Reference>
     <Reference Include="RFIDModel, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>dll\RFIDModel.dll</HintPath>
@@ -87,8 +91,9 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
-    <Reference Include="UHFControl">
-      <HintPath>..\RfidAPI\bin\Debug\UHFControl.dll</HintPath>
+    <Reference Include="UHFControl, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>dll\UHFControl.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
@@ -360,12 +365,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="bin\Release\" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\RfidAPI\RfidAPI.csproj">
-      <Project>{58ac922d-5afc-4db0-b95e-bed795096f84}</Project>
-      <Name>RfidAPI</Name>
-    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
