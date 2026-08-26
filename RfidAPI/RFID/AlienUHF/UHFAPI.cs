@@ -1794,17 +1794,17 @@ namespace UHFAPP
                 byte[] uReadDatabuf = new byte[2048]; ;
                 int uReadDataLen = 0;
 
-                StringBuilder sb = new StringBuilder();
-                sb.Append("\r\n密码：" + DataConvert.ByteArrayToHexString(uAccessPwd));
-                sb.Append("\r\n过滤数据块（ 1：EPC, 2:TID, 3:USR）：" + FilterBank);
-                sb.Append("\r\n过滤起始地址：" + FilterStartaddr);
-                sb.Append("\r\n过滤长度：" + FilterLen);
-                sb.Append("\r\n过滤数据：" + DataConvert.ByteArrayToHexString(FilterData));
-                sb.Append("\r\n");
-                sb.Append("\r\n读取的数据块：" + uBank);
-                sb.Append("\r\n读取的数据起始地址：" + uPtr);
-                sb.Append("\r\n读取的数据长度：" + uCnt);
-                sb.Append("\r\n");
+                //StringBuilder sb = new StringBuilder();
+                //sb.Append("\r\n密码：" + DataConvert.ByteArrayToHexString(uAccessPwd));
+                //sb.Append("\r\n过滤数据块（ 1：EPC, 2:TID, 3:USR）：" + FilterBank);
+                //sb.Append("\r\n过滤起始地址：" + FilterStartaddr);
+                //sb.Append("\r\n过滤长度：" + FilterLen);
+                //sb.Append("\r\n过滤数据：" + DataConvert.ByteArrayToHexString(FilterData));
+                //sb.Append("\r\n");
+                //sb.Append("\r\n读取的数据块：" + uBank);
+                //sb.Append("\r\n读取的数据起始地址：" + uPtr);
+                //sb.Append("\r\n读取的数据长度：" + uCnt);
+                //sb.Append("\r\n");
 
                 //FileManage.WriterFile("C:\\Users\\Administrator\\Desktop\\UHFLog.txt", sb.ToString(), true);
 

@@ -79,6 +79,7 @@
     <Compile Include="RFID\ReaderAdapter.cs" />
     <Compile Include="RFID\ReaderAdapter2.cs" />
     <Compile Include="RFID\Reader\Alien.cs" />
+    <Compile Include="RFID\Reader\Alien2.cs" />
     <Compile Include="RFID\Reader\AlienUhf2.cs" />
     <Compile Include="RFID\Reader\IReader.cs" />
     <Compile Include="RFID\Reader\AlienUhf.cs" />

@@ -12,6 +12,7 @@ namespace RFID.Adapter
     {
         private readonly IReader2 _reader;
         private bool _reading;
+        private int _readerType;
 
         /**
          * Constructor ReaderAdapter2
@@ -19,6 +20,20 @@ namespace RFID.Adapter
         public ReaderAdapter2(IReader2 reader)
         {
             _reader = reader;
+        }
+
+        public ReaderAdapter2(ReaderType type)
+        {
+            _readerType = Convert.ToInt32(type);
+            switch (type)
+            {
+                case ReaderType.ALIEN:
+                    _reader = new Alien2();
+                    break;
+                case ReaderType.ALIEN_UHF:
+                    _reader = new AlienUhf2();
+                    break;
+            }
         }
 
         /**
@@ -30,6 +45,11 @@ namespace RFID.Adapter
         {
             return _reader.Open(com);
         }
+
+        //public int GetPort()
+        //{
+
+        //}
 
         /**
          * Method for disconnect to reader device
@@ -118,6 +138,31 @@ namespace RFID.Adapter
             Thread.Sleep(5);
 
             return result;
+        }
+
+        public void SetSerialPort(string portNm)
+        {
+            _reader.SetSerialPort(portNm);
+        }
+
+        public int WriteTime(int iMinOutP, int iMaxOutP, int iTime)
+        {
+            return _reader.WriteTime(iMinOutP, iMaxOutP, iTime);
+        }
+
+        public bool IsConnected()
+        {
+            return _reader.IsConnected();
+        }
+
+        public string ReadSingleEPC()
+        {
+            return _reader.ReadSingleEPC();
+        }
+
+        public string WriteSingleEPC(string curTag, string newEPC)
+        {
+            return _reader.WriteSingleEPC(curTag, newEPC);
         }
     }
 }

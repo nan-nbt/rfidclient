@@ -56,8 +56,9 @@ namespace RFIDClient
 
             autoInitializeCts = new CancellationTokenSource();
 
-            IReader2 alien = new AlienUhf2();
-            reader = new ReaderAdapter2(alien);
+            //ALFITO
+            //IReader2 alien = new AlienUhf2();
+            //reader = new ReaderAdapter2(alien);
         }
 
         private void FrmTagInitial_Load(object sender, EventArgs e)
@@ -375,48 +376,88 @@ namespace RFIDClient
         {
             UpdateUILog("【INFO】 Attempting to connect to the reader...", true);
 
-            if (cbxComPort.DataSource != null || cbxComPort.Items.Count != 0)
+            // ALFITO
+            string strComport = cbxComPort.Text;
+            int numberPort = int.Parse(new string(strComport.Where(char.IsDigit).ToArray()));
+            ReaderType readerType = (ReaderType)Convert.ToInt32(cbxTagType.SelectedValue);
+            reader = new ReaderAdapter2(readerType);
+            //reader.SetSerialPort(strComport);
+            //reader.Connect(numberPort);
+            //reader.WriteTime(SrvStatic.MinPower, SrvStatic.MaxPower, SrvStatic.TryTime);
+            //if (!reader.IsConnected())
+            //{
+            //    UpdateUILog("Can Not Connect RFID Reader", true);
+            //    reader.Disconnect();
+            //    reader = null;
+            //    cbxComPort.Enabled = true;
+            //    cbxTagType.Enabled = true;
+            //    return;
+            //}
+            if (!reader.Connect(numberPort))
             {
-                int com = AutoFindCom();
-
-                //UpdateUILog("【INFO】 Connecting to reader on port: COM" + com, true);
-
-                if (com == 0)
-                {
-                    UpdateUILog("【ERROR】 Can't find COM Port or RFID Reader not found!", true);
-                    return;
-                }
-
-                if (!reader.Connect(com))
-                {
-                    UpdateUILog("【ERROR】 Open connection on port: COM" + com + " failed!", true);
-                    return;
-                }
-
-                UpdateUILog("【INFO】 Reader connected successfully on port: COM" + com + ".", true);
-
-                imgReaderStatus.Image = Properties.Resources.connect;
-                imgReaderStatus.Tag = "connected";
-
-                SetCompFrmEnabled(false);
-                SetCompTabEnabled(true);
-
-                isConnected = true;
-
-                SetOutputPower(1, (byte) SrvStatic.MinPower); // set output power MinPower dBm.
-
-                // Write and update JSON log
-                readWriteJson = new ReadWriteJson();
-                readWriteJson.WriteJson(new PropName(){
-                    ReaderType = Convert.ToString(cbxTagType.SelectedValue),
-                    ComPort = Convert.ToString(cbxComPort.SelectedValue)
-                });
+                UpdateUILog("Can Not Connect RFID Reader", true);
+                reader?.Disconnect();
+                reader = null;
+                cbxComPort.Enabled = true;
+                cbxTagType.Enabled = true;
+                return;
             }
-            else
+            UpdateUILog("Connect Reader", true);
+            imgReaderStatus.Image = Properties.Resources.connect;
+            imgReaderStatus.Tag = "connected";
+            SetCompFrmEnabled(false);
+            SetCompTabEnabled(true);
+            isConnected = true;
+
+            readWriteJson = new ReadWriteJson();
+            readWriteJson.WriteJson(new PropName()
             {
-                MessageBox.Show("【ERROR】 Failed to binding COM port on combo box component!", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                UpdateUILog("【ERROR】 Failed to connect to the reader!", true);
-            }
+                ReaderType = Convert.ToString(cbxTagType.SelectedValue),
+                ComPort = Convert.ToString(cbxComPort.SelectedValue)
+            });
+
+            //if (cbxComPort.DataSource != null || cbxComPort.Items.Count != 0)
+            //{
+            //    int com = AutoFindCom();
+
+            //    //UpdateUILog("【INFO】 Connecting to reader on port: COM" + com, true);
+
+            //    if (com == 0)
+            //    {
+            //        UpdateUILog("【ERROR】 Can't find COM Port or RFID Reader not found!", true);
+            //        return;
+            //    }
+
+            //    if (!reader.Connect(com))
+            //    {
+            //        UpdateUILog("【ERROR】 Open connection on port: COM" + com + " failed!", true);
+            //        return;
+            //    }
+
+            //    UpdateUILog("【INFO】 Reader connected successfully on port: COM" + com + ".", true);
+
+            //    imgReaderStatus.Image = Properties.Resources.connect;
+            //    imgReaderStatus.Tag = "connected";
+
+            //    SetCompFrmEnabled(false);
+            //    SetCompTabEnabled(true);
+
+            //    isConnected = true;
+
+            //    SetOutputPower(1, (byte) SrvStatic.MinPower); // set output power MinPower dBm.
+
+            //    // Write and update JSON log
+            //    readWriteJson = new ReadWriteJson();
+            //    readWriteJson.WriteJson(new PropName(){
+            //        ReaderType = Convert.ToString(cbxTagType.SelectedValue),
+            //        ComPort = Convert.ToString(cbxComPort.SelectedValue)
+            //    });
+            //}
+            //else
+            //{
+            //    MessageBox.Show("【ERROR】 Failed to binding COM port on combo box component!", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            //    UpdateUILog("【ERROR】 Failed to connect to the reader!", true);
+            //}
         }
 
         // Disconnecting the Reader
@@ -424,34 +465,52 @@ namespace RFIDClient
         {
             UpdateUILog("【INFO】 Attempting to disconnect to the reader...", true);
 
-            if (isConnected)
+            //bool bolOk = false;
+            if (isConnected && reader != null)
             {
-                reader.StopEPC();
-                Thread.Sleep(5);
-
+                //if (reader.IsConnected()) { reader.Disconnect(); }
                 reader.Disconnect();
-                Thread.Sleep(5);
-
-                UpdateUILog("【INFO】 Reader disconnected successfully.", true);
-
                 imgReaderStatus.Image = Properties.Resources.disconnect;
                 imgReaderStatus.Tag = "disconnected";
-                
+                reader = null;
+                cbxComPort.Enabled = true;
+                cbxTagType.Enabled = true;
+                isConnected = false;
+                UpdateUILog("Disconnect Reader", true);
+                //bolOk = true;
                 SetCompFrmEnabled(true);
                 SetCompTabEnabled(false);
-                
-                isConnected = false;
-                isAutoInitializing = false;
-
-                SetOutputPower(1, (byte) SrvStatic.MinPower); // set output power MinPower dBm.
-
-                // Set readWriteJson object null
                 readWriteJson = null;
             }
-            else
-            {
-                UpdateUILog("【ERROR】 Failed to disconnect! Reader not connected!", true);
-            }
+
+            //if (isConnected)
+            //{
+            //    reader.StopEPC();
+            //    Thread.Sleep(5);
+
+            //    reader.Disconnect();
+            //    Thread.Sleep(5);
+
+            //    UpdateUILog("【INFO】 Reader disconnected successfully.", true);
+
+            //    imgReaderStatus.Image = Properties.Resources.disconnect;
+            //    imgReaderStatus.Tag = "disconnected";
+
+            //    SetCompFrmEnabled(true);
+            //    SetCompTabEnabled(false);
+
+            //    isConnected = false;
+            //    isAutoInitializing = false;
+
+            //    SetOutputPower(1, (byte) SrvStatic.MinPower); // set output power MinPower dBm.
+
+            //    // Set readWriteJson object null
+            //    readWriteJson = null;
+            //}
+            //else
+            //{
+            //    UpdateUILog("【ERROR】 Failed to disconnect! Reader not connected!", true);
+            //}
         }
 
         // Start Auto Initialize Method

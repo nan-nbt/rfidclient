@@ -20,5 +20,14 @@ namespace RFID.Reader
             out string readBackEpc
         );
         bool SetPower(byte save, byte uPower);
+
+        // ALFITO
+        void SetSerialPort(string portNm);
+        int WriteTime(int iMinOutP, int iMaxOutP, int iTime);
+        bool IsConnected();
+
+        string ReadSingleEPC();
+        string WriteSingleEPC(string curTag, string newEPC);
+        // ALFITO
     }
 }
